@@ -1,0 +1,5 @@
+# Only what the hosted dashboard needs. Streamlit Community Cloud reads this file first.
+streamlit==1.69.0
+pandas==3.1.2
+pyarrow==26.0.1
+plotly==7.3.0

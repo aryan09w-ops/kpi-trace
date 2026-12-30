@@ -112,6 +112,6 @@ This is attribution, not proof of cause. It shows that Meta conversion fell. It 
 sim/        the simulated store, partner files, marketing API and answer key
 pipeline/   extract, load, publish, Dagster definitions
 dbt/        staging, core and marts models, with tests
-app/        dashboard
+app/        dashboard, plus a small results snapshot used when it is hosted
 tests/      failure and correctness tests
 ```

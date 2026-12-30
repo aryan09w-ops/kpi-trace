@@ -1,4 +1,7 @@
-"""Streamlit dashboard. Reads only published Parquet, never the warehouse."""
+"""Streamlit dashboard. Reads only published Parquet, never the warehouse.
+
+Without a local pipeline run (for example when hosted) it shows the snapshot in app/demo.
+"""
 import sys
 from pathlib import Path
 
@@ -28,8 +31,8 @@ def read(path: Path) -> pd.DataFrame:
 
 
 @st.cache_data
-def load(version: str) -> dict:
-    return {p.stem: read(p) for p in (SERVE / version).glob("*.parquet")}
+def load(folder: str) -> dict:
+    return {p.stem: read(p) for p in Path(folder).glob("*.parquet")}
 
 
 def rupees(x: float) -> str:
@@ -66,17 +69,16 @@ def line(x, y, hover, money=True):
     show(fig, 280, "y" if money else None)
 
 
-if not (SERVE / "LATEST").exists():
-    st.info("Nothing published yet. Run `python -m pipeline demo` first.")
-    st.stop()
-data = load((SERVE / "LATEST").read_text())
+is_live = (SERVE / "LATEST").exists()
+data = load(str(SERVE / (SERVE / "LATEST").read_text() if is_live else Path(__file__).parent / "demo"))
 daily = data["kpi_daily"].assign(date=lambda d: pd.to_datetime(d["date"]))
 if not daily["is_mature"].any():
     st.info("Orders need 15 days to complete before KPIs are meaningful. Let the store trade for longer.")
     st.stop()
 
 st.title("KPI Trace")
-st.caption(f"D2C apparel store, simulated data. Orders through {daily['date'].max():%d %b %Y}.")
+st.caption(f"D2C apparel store, simulated data. Orders through {daily['date'].max():%d %b %Y}."
+           + ("" if is_live else " Fixed snapshot of one pipeline run."))
 overview, why, leaks, health = st.tabs(["Overview", "Why did revenue move?", "Payment leaks", "Pipeline health"])
 
 with overview:
