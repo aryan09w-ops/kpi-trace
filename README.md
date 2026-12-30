@@ -2,6 +2,8 @@
 
 **A data pipeline that tells a D2C brand not just that revenue dropped, but which segment and which cause.**
 
+**[Open the live dashboard](https://aryan09w-ops-kpi-trace-appdashboard-vhbwtv.streamlit.app/)** (a fixed snapshot of one pipeline run; it may take a moment to wake up)
+
 A direct-to-consumer apparel store keeps its orders in one database, its ad spend behind an API, and its
 courier and payment data in CSV files that arrive late, duplicated or malformed. KPI Trace joins them into
 one tested warehouse, splits every weekly revenue change into its causes, and checks that every order was paid.
