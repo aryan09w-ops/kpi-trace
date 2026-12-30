@@ -1,0 +1,11 @@
+name: kpitrace
+version: "1.0.0"
+profile: kpitrace
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+models:
+  kpitrace:
+    staging: {+schema: staging, +materialized: table}
+    core: {+schema: core, +materialized: table}
+    marts: {+schema: marts, +materialized: table}

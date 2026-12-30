@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: stg_orders
+    columns:
+      - {name: order_id, data_tests: [unique, not_null]}
+      - name: status
+        data_tests:
+          - accepted_values: {arguments: {values: [placed, shipped, delivered, rto, returned, cancelled]}}
+  - name: stg_order_items
+    columns: [{name: order_item_id, data_tests: [unique, not_null]}]
+  - name: stg_customers
+    columns: [{name: customer_id, data_tests: [unique, not_null]}]
+  - name: stg_settlements
+    columns: [{name: payout_id, data_tests: [unique, not_null]}]

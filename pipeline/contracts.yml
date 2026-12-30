@@ -1,0 +1,26 @@
+# What each partner file must look like. Aliases absorb known renames;
+# unknown columns are logged as drift; missing required columns reject the file.
+shipments:
+  pattern: "shipments_*.csv"
+  table: raw.shipment_events
+  max_bad_ratio: 0.20
+  min_rows_for_ratio: 20
+  columns:
+    awb:      {type: string}
+    order_id: {type: integer}
+    courier:  {type: string}
+    event:    {type: string, allowed: [picked_up, delivered, rto, returned]}
+    event_at: {type: timestamp}
+    freight:  {type: number, min: 0, aliases: [freight_charge]}
+settlements:
+  pattern: "settlements_*.csv"
+  table: raw.settlements
+  max_bad_ratio: 0.05
+  min_rows_for_ratio: 20
+  columns:
+    payout_id:  {type: string}
+    order_id:   {type: integer}
+    kind:       {type: string, allowed: [payment, refund]}
+    amount:     {type: number}
+    fee:        {type: number, min: 0}
+    settled_on: {type: date}
